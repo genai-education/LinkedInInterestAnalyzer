@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="LinkedIn Interest Analyzer - Advanced AI-powered profile analysis tool">
+    <meta name="theme-color" content="#2196F3">
+    
+    <title>LinkedIn Interest Analyzer - GOD LEVEL Edition</title>
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    
+    <!-- Icons -->
+    <link rel="icon" type="image/svg+xml" href="/assets/icon.svg">
+    <link rel="apple-touch-icon" href="/assets/icon-192.png">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <!-- Enhanced CSS -->
+    <link rel="stylesheet" href="css/main.css">
+    
+    <!-- Module Support -->
+    <script type="importmap">
+    {
+        "imports": {
+            "chart.js": "https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"
+        }
+    }
+    </script>
+</head>
+<body>
+    <!-- Skip to main content for accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <!-- App Container -->
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2"/>
+                        <path d="M16 8v8l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="16" cy="16" r="3" fill="currentColor"/>
+                    </svg>
+                    <h1 class="app-title">LinkedIn Interest Analyzer <span class="version-badge">GOD LEVEL</span></h1>
+                </div>
+                
+                <nav class="header-nav">
+                    <button class="btn-icon" id="quickSearchBtn" aria-label="Quick Search" data-tooltip="Quick Search (Ctrl+K)">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                    </button>
+                    
+                    <button class="btn-icon" id="notificationBtn" aria-label="Notifications" data-tooltip="Notifications">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                        </svg>
+                        <span class="notification-badge" style="display: none;">0</span>
+                    </button>
+                    
+                    <button class="btn-icon" id="helpBtn" aria-label="Help" data-tooltip="Help">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                        </svg>
+                    </button>
+                </nav>
+            </div>
+        </header>
+        
+        <!-- Main Layout -->
+        <div class="main-layout">
+            <!-- Sidebar -->
+            <aside class="sidebar" role="navigation">
+                <div class="sidebar-content">
+                    <!-- Actions -->
+                    <div class="sidebar-section">
+                        <h2 class="sidebar-title">Actions</h2>
+                        <button class="btn btn-primary btn-block" id="addProfileBtn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            Add Profile
+                        </button>
+                        
+                        <button class="btn btn-secondary btn-block" id="runAnalysisBtn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                            </svg>
+                            Run Analysis
+                        </button>
+                        
+                        <button class="btn btn-secondary btn-block" id="aiInsightsBtn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M12 2v4m0 12v4m8-8h-4m-12 0H2"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                            AI Insights
+                        </button>
+                    </div>
+                    
+                    <!-- Advanced Features -->
+                    <div class="sidebar-section">
+                        <h2 class="sidebar-title">Advanced Analysis</h2>
+                        <div class="feature-grid">
+                            <button class="feature-btn" id="overlapMatrixBtn" data-tooltip="Interest Overlap Matrix">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                    <line x1="9" y1="9" x2="15" y2="15"></line>
+                                    <line x1="15" y1="9" x2="9" y2="15"></line>
+                                </svg>
+                                <span>Overlap</span>
+                            </button>
+                            
+                            <button class="feature-btn" id="growthDeclineBtn" data-tooltip="Growth/Decline Trends">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <line x1="23" y1="18" x2="17" y2="12"></line>
+                                    <polyline points="17 18 17 12 23 12"></polyline>
+                                    <line x1="1" y1="6" x2="7" y2="12"></line>
+                                    <polyline points="7 6 7 12 1 12"></polyline>
+                                </svg>
+                                <span>Trends</span>
+                            </button>
+                            
+                            <button class="feature-btn" id="archetypeBtn" data-tooltip="Professional Archetypes">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="12" cy="7" r="4"></circle>
+                                </svg>
+                                <span>Archetypes</span>
+                            </button>
+                            
+                            <button class="feature-btn" id="diversityBtn" data-tooltip="Diversity Score">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <path d="M12 2a7 7 0 1 0 0 14"></path>
+                                </svg>
+                                <span>Diversity</span>
+                            </button>
+                            
+                            <button class="feature-btn" id="outlierBtn" data-tooltip="Outlier Detection">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <circle cx="18" cy="5" r="3"></circle>
+                                    <circle cx="6" cy="12" r="3"></circle>
+                                    <circle cx="18" cy="19" r="3"></circle>
+                                </svg>
+                                <span>Outliers</span>
+                            </button>
+                            
+                            <button class="feature-btn" id="correlationBtn" data-tooltip="Correlation Analysis">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <line x1="4" y1="9" x2="20" y2="9"></line>
+                                    <line x1="4" y1="15" x2="20" y2="15"></line>
+                                    <line x1="10" y1="3" x2="8" y2="21"></line>
+                                    <line x1="16" y1="3" x2="14" y2="21"></line>
+                                </svg>
+                                <span>Correlations</span>
+                            </button>
+                            
+                            <button class="feature-btn" id="networkGraphBtn" data-tooltip="Network Graph">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <circle cx="4" cy="12" r="2"></circle>
+                                    <circle cx="12" cy="4" r="2"></circle>
+                                    <circle cx="20" cy="12" r="2"></circle>
+                                    <circle cx="12" cy="20" r="2"></circle>
+                                    <line x1="12" y1="6" x2="12" y2="18"></line>
+                                    <line x1="6" y1="12" x2="18" y2="12"></line>
+                                </svg>
+                                <span>Network</span>
+                            </button>
+                            
+                            <button class="feature-btn" id="predictiveBtn" data-tooltip="Predictive Analysis">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                                    <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                                </svg>
+                                <span>Predict</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Data Management -->
+                    <div class="sidebar-section">
+                        <h2 class="sidebar-title">Data Management</h2>
+                        <button class="btn btn-ghost btn-block btn-sm" id="importDataBtn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            Import Data
+                        </button>
+                        
+                        <button class="btn btn-ghost btn-block btn-sm" id="exportDataBtn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                            Export Data
+                        </button>
+                    </div>
+                    
+                    <!-- Stats -->
+                    <div class="sidebar-section" id="statsContainer">
+                        <!-- Stats will be populated dynamically -->
+                    </div>
+                </div>
+            </aside>
+            
+            <!-- Main Content -->
+            <main class="main-content" id="main-content" role="main">
+                <!-- Profile List -->
+                <section class="content-section">
+                    <div class="section-header">
+                        <h2 class="section-title">Profiles</h2>
+                        <div class="section-actions">
+                            <input type="search" class="search-input" placeholder="Search profiles..." id="profileSearch">
+                            <select class="filter-select" id="profileFilter">
+                                <option value="all">All Profiles</option>
+                                <option value="analyzed">Analyzed</option>
+                                <option value="combined">Combined</option>
+                                <option value="recent">Recent</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div id="profileList" class="profile-grid">
+                        <!-- Profile cards will be populated here -->
+                    </div>
+                    
+                    <div class="empty-state" id="emptyState" style="display: none;">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="9" y1="9" x2="15" y2="15"></line>
+                            <line x1="15" y1="9" x2="9" y2="15"></line>
+                        </svg>
+                        <h3>No profiles yet</h3>
+                        <p>Add your first LinkedIn profile to get started</p>
+                        <button class="btn btn-primary" onclick="window.linkedInAnalyzer.showAddProfileModal()">
+                            Add Profile
+                        </button>
+                        </div>
+                </section>
+                
+                <!-- Visualization Area -->
+                <section class="content-section">
+                    <div class="section-header">
+                        <h2 class="section-title">Visualization</h2>
+                        <div class="section-actions">
+                            <button class="btn-icon" id="fullscreenBtn" aria-label="Fullscreen" data-tooltip="Fullscreen">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+                                </svg>
+                            </button>
+                            <button class="btn-icon" id="refreshVizBtn" aria-label="Refresh" data-tooltip="Refresh">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <polyline points="23 4 23 10 17 10"></polyline>
+                                    <polyline points="1 20 1 14 7 14"></polyline>
+                                    <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="visualization-container" id="visualizationContainer">
+                        <canvas id="visualizationChart"></canvas>
+                    </div>
+                </section>
+                
+                <!-- Analysis Results -->
+                <section class="content-section">
+                    <div class="section-header">
+                        <h2 class="section-title">Analysis Results</h2>
+                    </div>
+                    <div id="analysisResults" class="analysis-results">
+                        <!-- Analysis results will be displayed here -->
+                    </div>
+                </section>
+                
+                <!-- AI Insights -->
+                <section class="content-section">
+                    <div id="aiInsightsContainer" class="ai-insights-container">
+                        <!-- AI insights will be displayed here -->
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+    
+    <!-- Notification Container -->
+    <div id="notificationContainer" class="notification-container"></div>
+    
+    <!-- Service Worker & PWA -->
+    <script>
+        // PWA functionality
+        let deferredPrompt;
+        let swRegistration = null;
+        
+        // Register service worker (only when not on file:// protocol)
+        if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
+            window.addEventListener('load', async () => {
+                try {
+                    swRegistration = await navigator.serviceWorker.register('/sw.js');
+                    console.log('ServiceWorker registered:', swRegistration);
+                    
+                    // Check for updates periodically
+                    setInterval(() => {
+                        swRegistration.update();
+                    }, 60 * 60 * 1000); // Check every hour
+                    
+                    // Handle updates
+                    swRegistration.addEventListener('updatefound', () => {
+                        const newWorker = swRegistration.installing;
+                        newWorker.addEventListener('statechange', () => {
+                            if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                                // New update available
+                                showUpdateNotification();
+                            }
+                        });
+                    });
+                } catch (err) {
+                    console.error('ServiceWorker registration failed:', err);
+                }
+            });
+        }
+        
+        // Handle PWA install prompt
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            showInstallButton();
+        });
+        
+        // Handle PWA install success
+        window.addEventListener('appinstalled', () => {
+            console.log('PWA installed successfully');
+            hideInstallButton();
+            deferredPrompt = null;
+        });
+        
+        // Show install button
+        function showInstallButton() {
+            const installBtn = document.createElement('button');
+            installBtn.id = 'pwaInstallBtn';
+            installBtn.className = 'btn btn-primary pwa-install-btn';
+            installBtn.innerHTML = `
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                Install App
+            `;
+            installBtn.addEventListener('click', installPWA);
+            
+            // Add to header
+            const headerNav = document.querySelector('.header-nav');
+            if (headerNav && !document.getElementById('pwaInstallBtn')) {
+                headerNav.insertBefore(installBtn, headerNav.firstChild);
+            }
+        }
+        
+        // Hide install button
+        function hideInstallButton() {
+            const installBtn = document.getElementById('pwaInstallBtn');
+            if (installBtn) {
+                installBtn.remove();
+            }
+        }
+        
+        // Install PWA
+        async function installPWA() {
+            if (!deferredPrompt) return;
+            
+            deferredPrompt.prompt();
+            const { outcome } = await deferredPrompt.userChoice;
+            
+            console.log(`User response to install prompt: ${outcome}`);
+            deferredPrompt = null;
+            
+            if (outcome === 'accepted') {
+                hideInstallButton();
+            }
+        }
+        
+        // Show update notification
+        function showUpdateNotification() {
+            if (window.linkedInAnalyzer && window.linkedInAnalyzer.uiController) {
+                window.linkedInAnalyzer.uiController.showNotification({
+                    type: 'info',
+                    message: 'A new version is available!',
+                    duration: 0,
+                    actions: [
+                        {
+                            text: 'Update',
+                            onClick: () => {
+                                if (swRegistration && swRegistration.waiting) {
+                                    swRegistration.waiting.postMessage({ type: 'SKIP_WAITING' });
+                                    window.location.reload();
+                                }
+                            }
+                        },
+                        {
+                            text: 'Later',
+                            onClick: () => {}
+                        }
+                    ]
+                });
+            }
+        }
+        
+        // Handle online/offline status
+        function updateOnlineStatus() {
+            const isOnline = navigator.onLine;
+            document.body.classList.toggle('offline', !isOnline);
+            
+            if (window.linkedInAnalyzer && window.linkedInAnalyzer.uiController) {
+                if (!isOnline) {
+                    window.linkedInAnalyzer.uiController.showNotification({
+                        type: 'warning',
+                        message: 'You are currently offline. Some features may be limited.',
+                        duration: 5000
+                    });
+                } else {
+                    window.linkedInAnalyzer.uiController.showNotification({
+                        type: 'success',
+                        message: 'You are back online!',
+                        duration: 3000
+                    });
+                }
+            }
+        }
+        
+        window.addEventListener('online', updateOnlineStatus);
+        window.addEventListener('offline', updateOnlineStatus);
+        
+        // Check if running as PWA
+        function isPWA() {
+            return window.matchMedia('(display-mode: standalone)').matches ||
+                   window.navigator.standalone ||
+                   document.referrer.includes('android-app://');
+        }
+        
+        // Set PWA class on body
+        if (isPWA()) {
+            document.body.classList.add('pwa-mode');
+        }
+    </script>
+    
+    <!-- Adaptive Module Loading -->
+    <script>
+        // Detect if running from file:// protocol and load appropriate version
+        if (window.location.protocol === 'file:') {
+            // Load bundled version that works without a web server
+            const script = document.createElement('script');
+            script.src = 'js/bundle.js';
+            script.onload = function() {
+                console.log('LinkedIn Analyzer loaded in bundled mode (file://)');
+            };
+            script.onerror = function() {
+                console.error('Failed to load bundled version');
+            };
+            document.head.appendChild(script);
+        } else {
+            // Load modular ES6 version when served from a web server
+            const script = document.createElement('script');
+            script.type = 'module';
+            script.src = 'js/app.js';
+            script.onload = function() {
+                console.log('LinkedIn Analyzer loaded in modular mode (http://)');
+            };
+            document.head.appendChild(script);
+        }
+    </script>
+    
+    <!-- Analytics (optional) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'GA_MEASUREMENT_ID');
+    </script>
+</body>
+</html> 

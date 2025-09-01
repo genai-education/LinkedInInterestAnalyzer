@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Sarah Chen - Senior Software Engineer",
+    "text": "Passionate software engineer with 8+ years of experience in full-stack development. Expertise in React, Node.js, Python, and cloud technologies (AWS, Azure). Led multiple teams in building scalable microservices architectures. Strong interest in machine learning, DevOps practices, and mentoring junior developers. Recently completed AWS Solutions Architect certification. Active contributor to open-source projects focused on developer tools and automation.",
+    "tags": ["engineer", "fullstack", "leadership", "cloud"],
+    "url": "https://linkedin.com/in/sarahchen"
+  },
+  {
+    "name": "Michael Rodriguez - Product Manager",
+    "text": "Strategic product manager with a track record of launching successful B2B SaaS products. 6 years experience bridging technical teams and business stakeholders. Skilled in agile methodologies, user research, data analytics, and go-to-market strategies. Passionate about AI/ML applications in enterprise software. MBA from Wharton, previously worked at Google and two successful startups. Interests include behavioral economics, design thinking, and building data-driven products.",
+    "tags": ["product", "manager", "strategy", "analytics"],
+    "url": "https://linkedin.com/in/mrodriguez"
+  },
+  {
+    "name": "Dr. Emily Watson - Data Scientist",
+    "text": "Data scientist and machine learning researcher with PhD in Computer Science from Stanford. Specialized in natural language processing, deep learning, and computer vision. Published 15+ papers in top-tier conferences. Currently leading the AI research team at a Fortune 500 company. Expertise in Python, TensorFlow, PyTorch, and big data technologies. Passionate about ethical AI, explainable ML models, and democratizing data science education. Regular speaker at tech conferences.",
+    "tags": ["datascience", "ai", "research", "phd"],
+    "url": "https://linkedin.com/in/emilywatson"
+  },
+  {
+    "name": "James Park - UX Designer",
+    "text": "Creative UX/UI designer with 5 years of experience crafting delightful digital experiences. Proficient in Figma, Sketch, Adobe Creative Suite, and front-end development (HTML/CSS/JavaScript). Led design systems initiatives for multiple startups. Strong focus on accessibility, user research, and data-driven design decisions. Interested in AR/VR interfaces, voice UI, and the intersection of psychology and design. Winner of multiple design awards including Red Dot and Webby.",
+    "tags": ["design", "ux", "creative", "frontend"],
+    "url": "https://linkedin.com/in/jamespark"
+  },
+  {
+    "name": "Lisa Thompson - DevOps Engineer",
+    "text": "DevOps engineer specializing in cloud infrastructure automation and CI/CD pipelines. Expert in Kubernetes, Docker, Terraform, and Jenkins. 7 years experience optimizing deployment processes and improving system reliability. Certified in AWS and GCP. Passionate about infrastructure as code, monitoring/observability, and security best practices. Active in the DevOps community, contributing to tools like Prometheus and Grafana. Interests include chaos engineering and GitOps methodologies.",
+    "tags": ["devops", "infrastructure", "automation", "cloud"],
+    "url": "https://linkedin.com/in/lisathompson"
+  }
+] 
